@@ -48,7 +48,36 @@
   </header>
   <div class="nav-ep"><a href="index.html">الحلقة ١</a><a href="ep2.html" class="on">الحلقة ٢</a><a href="ep3.html">الحلقة ٣</a></div>
   <h1>الحلقة ٢ — المعادلات والدوال والنسخ والترتيب</h1>
-  <p class="sub">قيد الإعداد — تظهر هنا أول ما الحلقة تخلص.</p>
+  <p class="sub"> مدة الحلقة <span dir="ltr" style="unicode-bidi:isolate">7:57</span> — لقطات حقيقية من إكسيل ٢٠٠٧، والمصادر أسفل الصفحة.</p>
+  <div class="player">
+    <video id="v" controls preload="metadata" playsinline poster="">
+      <source src="ep2.mp4" type="video/mp4">
+      متصفحك ما بيدعمش تشغيل الفيديو.
+    </video>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>فصول الحلقة</h2><ol class="ch" id="ch"></ol></div>
+    <div class="card"><h2>عن الحلقة</h2>
+      <p><span class="badge">6 فصول</span><span class="badge">64 مشهد</span></p>
+      <p class="note"></p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:22px"><h2>المصادر</h2><ul class="src">
+    <li>لقطات شاشة إكسيل ٢٠٠٧ بالعربي من ملزمة تدريب منشورة: «إكسيل»، كلية التربية الأساسية، جامعة ديالى — <a href="https://basicedu.uodiyala.edu.iq/uploads/DHAMYA5/%D8%B5%D9%88%D8%B1%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%B3%D9%8A%20%D8%A7%D9%84%D9%83%D9%84%D9%8A%D8%A9/%D9%82%D8%B3%D9%85%20%D8%A7%D9%84%D8%AD%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA/%D8%A7%D9%83%D8%B3%D9%84.pdf" target="_blank" rel="noopener">https://basicedu.uodiyala.edu.iq/uploads/DHAMYA5/%D8%B5%D9%88%D8%B1%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%B3%D9%8A%20%D8%A7%D9%84%D9%83%D9%84%D9%8A%D8%A9/%D9%82%D8%B3%D9%85%20%D8%A7%D9%84%D8%AD%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA/%D8%A7%D9%83%D8%B3%D9%84.pdf</a></li>
+    <li>واجهة Excel 2007 وتبويباتها — دعم مايكروسوفت الرسمي — <a href="https://support.microsoft.com/en-us/office/excel-for-windows-training-9bc05390-e94c-46af-a5b3-d7c22f6990bb" target="_blank" rel="noopener">support.microsoft.com</a></li>
+    <li>الجداول المعروضة في الحلقة من ملفات xlsx حقيقية أُنشئت لهذا الدرس</li>
+  </ul></div>
+<script>
+const chapters=[["الفصل ١: المقدمة", 0], ["الفصل ٢: أول معادلة", 58], ["الفصل ٣: المراجع والدوال", 131], ["الفصل ٤: دالة لو", 257], ["الفصل ٥: الترتيب والتصفية", 323], ["الفصل ٦: الخلاصة", 428]];
+const v=document.getElementById('v'),chEl=document.getElementById('ch');
+chapters.forEach(([name,sec])=>{
+  const li=document.createElement('li'),b=document.createElement('button');
+  const m=String(Math.floor(sec/60)),s=String(sec%60).padStart(2,'0');
+  b.innerHTML=`<span>${name}</span><span class="t">${m}:${s}</span>`;
+  b.onclick=()=>{v.currentTime=sec;v.play();window.scrollTo({top:0,behavior:'smooth'});};
+  li.appendChild(b);chEl.appendChild(li);
+});
+</script>
 </div>
 </body>
 </html>
